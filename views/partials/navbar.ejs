@@ -1,0 +1,55 @@
+<header>
+    <!-- Navbar (Sticky, Glassmorphism) -->
+    <!-- TAMBAHAN: #navbar sekarang full width (w-full, tanpa max-w) agar backgroundnya full -->
+    <nav id="navbar" class="fixed top-0 inset-x-0 z-30 w-full">
+
+        <!-- TAMBAHAN: wrapper konten dalam yang tetap dibatasi max-w-[1440px] mx-auto,
+             ini menggantikan max-w & mx-auto yang sebelumnya ada di <nav> langsung -->
+        <div class="max-w-[1440px] mx-auto w-full px-5 md:px-10 lg:px-[80px] py-5 flex items-center justify-between">
+
+            <div class="flex items-center gap-2 font-semibold text-[18px] text-[#FFFFFF]">
+                <span
+                    class="w-6 h-6 rounded-full bg-[#FFD600] flex items-center justify-center text-[12px] font-extrabold text-[#0A0A0A]">#</span>
+                Transactify
+            </div>
+
+            <div
+                class="hidden md:flex items-center gap-8 text-[14px] font-medium text-[#FFFFFF]/80 bg-white/10 backdrop-blur-md px-6 py-2.5 rounded-full border border-white/20">
+                <!-- TAMBAHAN: link Home + href disesuaikan menjadi halaman masing-masing -->
+                <a href="/" data-nav="home" class="nav-link-desktop px-3 py-1 hover:text-[#FFFFFF] transition-colors">Home</a>
+                <a href="/about" data-nav="about" class="nav-link-desktop px-3 py-1 hover:text-[#FFFFFF] transition-colors">About</a>
+                <a href="/service" data-nav="service" class="nav-link-desktop px-3 py-1 hover:text-[#FFFFFF] transition-colors">Service</a>
+                <a href="/portfolio" data-nav="portfolio" class="nav-link-desktop px-3 py-1 hover:text-[#FFFFFF] transition-colors">Portfolio</a>
+                <a href="/contact" data-nav="contact" class="nav-link-desktop px-3 py-1 hover:text-[#FFFFFF] transition-colors">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/contact"
+                    class="hidden sm:inline-flex items-center bg-[#FFD600] hover:bg-[#E6C200] text-[#0A0A0A] text-[13px] font-semibold px-5 py-2.5 rounded-full transition-colors">
+                    Contact Us
+                </a>
+
+                <!-- tombol hamburger untuk mobile -->
+                <button id="mobile-menu-btn" aria-label="Toggle menu"
+                    class="md:hidden w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center">
+                    <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    <svg id="close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- dropdown menu mobile -->
+            <div id="mobile-menu"
+                class="hidden md:hidden flex-col gap-4 absolute top-full left-5 right-5 mt-2 bg-[#0A0A0A]/95 backdrop-blur-md border border-white/20 rounded-2xl p-6 text-[14px] font-medium text-[#FFFFFF]/90">
+                <a href="/" data-nav="home" class="nav-link hover:text-[#FFD600] transition-colors">Home</a>
+                <a href="/about" data-nav="about" class="nav-link hover:text-[#FFD600] transition-colors">About</a>
+                <a href="/service" data-nav="service" class="nav-link hover:text-[#FFD600] transition-colors">Service</a>
+                <a href="/portfolio" data-nav="portfolio" class="nav-link hover:text-[#FFD600] transition-colors">Portfolio</a>
+                <a href="/contact" data-nav="contact" class="nav-link hover:text-[#FFD600] transition-colors">Contact</a>
+                <a href="/contact"
+                    class="inline-flex items-center justify-center bg-[#FFD600] text-[#0A0A0A] text-[13px] font-semibold px-5 py-2.5 rounded-full">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+    

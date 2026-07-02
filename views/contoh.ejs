@@ -1,0 +1,425 @@
+<%- include('partials/header') %>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed w-full z-50 transition-all duration-300 ease-in-out bg-transparent py-6">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-[120px] flex justify-between items-center">
+    
+    <div id="nav-logo" class="text-2xl font-semibold tracking-wide text-white">
+      DERTOUR
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="hidden lg:flex items-center space-x-8">
+      <% ['Home', 'Destinasi', 'Paket Wisata', 'Custom Trip', 'Tentang Kami'].forEach(item => { %>
+        <a href="#<%= item.toLowerCase().replace(' ', '-') %>"
+           class="nav-link text-[16px] transition-colors duration-300 text-white/90 hover:text-white">
+          <%= item %>
+        </a>
+      <% }) %>
+      <button class="bg-[#0E4D92] text-white px-8 py-3 rounded-full text-[16px] font-medium hover:scale-[1.03] transition-transform duration-300">
+        Konsultasi Gratis
+      </button>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button id="menu-toggle" class="lg:hidden">
+      <!-- Icon Menu -->
+      <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      <!-- Icon Close -->
+      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-white shadow-xl py-4 px-6 flex flex-col space-y-4">
+    <% ['Home', 'Destinasi', 'Paket Wisata', 'Custom Trip', 'Tentang Kami'].forEach(item => { %>
+      <a href="#<%= item.toLowerCase().replace(' ', '-') %>"
+         class="text-[#495057] text-[16px] py-2 border-b border-[#E9ECEF]">
+        <%= item %>
+      </a>
+    <% }) %>
+    <button class="bg-[#0E4D92] text-white px-6 py-3 rounded-full text-[16px] w-full mt-4">
+      Konsultasi Gratis
+    </button>
+  </div>
+</nav>
+
+<!-- 1. HERO SECTION -->
+<section class="relative min-h-[90vh] md:min-h-screen flex flex-col justify-end pb-24 md:pb-32">
+  <div class="absolute inset-0 z-0">
+    <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?q=80&w=1333&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+         alt="Beautiful beach in Bali" class="w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/20"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-[120px] w-full flex flex-col items-start gap-8">
+    <h1 class="text-white font-light text-[56px] md:text-[80px] lg:text-[96px] leading-[1.1] tracking-[4px] uppercase max-w-[1000px]">
+      Tour And Travel
+    </h1>
+    <div class="flex flex-col md:flex-row items-start md:items-end justify-between w-full gap-8">
+      <p class="text-white text-[16px] md:text-[18px] leading-[150%] max-w-[600px] font-light">
+        Liburan impian kini lebih mudah. Mulai dari paket wisata domestik, perjalanan internasional, hingga custom trip yang dirancang sesuai kebutuhan Anda.
+      </p>
+      <button class="bg-white/15 border border-white backdrop-blur-md text-white h-[56px] px-[32px] rounded-full text-[16px] font-medium hover:scale-[1.03] transition-transform duration-300 whitespace-nowrap">
+        Pilih Paket Anda
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SEARCH SECTION -->
+<section class="relative z-20 max-w-[1200px] mx-auto px-6 lg:px-8 -mt-16 md:-mt-24">
+  <div class="bg-white rounded-[24px] p-6 shadow-2xl flex flex-col md:flex-row gap-4 items-center">
+    
+    <div class="flex-1 w-full flex items-center bg-[#F8F9FA] rounded-[16px] px-4 py-3 border border-[#E9ECEF]">
+      <svg class="w-5 h-5 text-[#ADB5BD] mr-3 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+      </svg>
+      <input type="text" placeholder="Mau liburan ke mana?" class="bg-transparent border-none outline-none w-full text-[#495057]"/>
+    </div>
+
+    <div class="flex-1 w-full flex items-center bg-[#F8F9FA] rounded-[16px] px-4 py-3 border border-[#E9ECEF]">
+      <svg class="w-5 h-5 text-[#ADB5BD] mr-3 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+      </svg>
+      <input type="text" placeholder="Kapan?" class="bg-transparent border-none outline-none w-full text-[#495057]"/>
+    </div>
+
+    <div class="flex-1 w-full flex items-center bg-[#F8F9FA] rounded-[16px] px-4 py-3 border border-[#E9ECEF]">
+      <svg class="w-5 h-5 text-[#ADB5BD] mr-3 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/>
+      </svg>
+      <input type="text" placeholder="Berapa orang?" class="bg-transparent border-none outline-none w-full text-[#495057]"/>
+    </div>
+
+    <button class="w-full md:w-auto bg-[#0E4D92] text-white h-[56px] px-8 rounded-[16px] font-medium hover:scale-[1.03] transition-transform duration-300 flex items-center justify-center gap-2">
+      <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      Cari
+    </button>
+  </div>
+</section>
+
+<!-- 3. DESTINASI POPULER -->
+<section class="py-[48px] md:py-[80px] lg:py-[120px] max-w-[1440px] mx-auto px-6 lg:px-[120px]">
+  <div class="text-center mb-[48px] md:mb-[64px]">
+    <h2 class="text-[32px] md:text-[56px] font-semibold text-[#212529] mb-4">Destinasi Populer</h2>
+    <p class="text-[18px] text-[#495057] leading-[150%] max-w-[600px] mx-auto">
+      Jelajahi keindahan dunia bersama kami. Pilih destinasi impian Anda dari daftar destinasi favorit pelanggan kami.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[24px]">
+    <% const destinations = [
+      { id: 1, name: 'Bali, Indonesia', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&q=80', price: 'Rp 2.500.000', rating: 4.8 },
+      { id: 2, name: 'Raja Ampat', image: 'https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&q=80', price: 'Rp 8.900.000', rating: 4.9 },
+      { id: 3, name: 'Kyoto, Jepang', image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80', price: 'Rp 15.000.000', rating: 4.9 },
+      { id: 4, name: 'Labuan Bajo', image: 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&q=80', price: 'Rp 5.200.000', rating: 4.7 }
+    ]; %>
+
+    <% destinations.forEach(dest => { %>
+      <div class="group cursor-pointer rounded-[24px] overflow-hidden relative shadow-md hover:-translate-y-[8px] transition-all duration-300">
+        <div class="aspect-[3/4] relative">
+          <img src="<%= dest.image %>" alt="<%= dest.name %>" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        </div>
+        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-[8px] flex items-center gap-1">
+          <svg class="w-4 h-4 text-[#F4B400] fill-[#F4B400]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+          </svg>
+          <span class="text-[14px] font-semibold text-[#212529]"><%= dest.rating %></span>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full p-6 text-white">
+          <h3 class="text-[24px] font-semibold mb-2"><%= dest.name %></h3>
+          <div class="flex justify-between items-end">
+            <div>
+              <p class="text-[14px] text-white/80 mb-1">Mulai dari</p>
+              <p class="text-[18px] font-semibold text-[#F4B400]"><%= dest.price %></p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-[#0E4D92] transition-colors duration-300">
+              <svg class="w-5 h-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<!-- 4. PAKET PILIHAN -->
+<section class="bg-[#F8F9FA] py-[48px] md:py-[80px] lg:py-[120px]">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-[120px]">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-[48px] md:mb-[64px]">
+      <div class="max-w-[600px]">
+        <h2 class="text-[32px] md:text-[56px] font-semibold text-[#212529] mb-4">Paket Pilihan</h2>
+        <p class="text-[18px] text-[#495057] leading-[150%]">
+          Pilih paket liburan yang dirancang khusus untuk memberikan pengalaman tak terlupakan.
+        </p>
+      </div>
+      <a href="#" class="hidden md:flex items-center gap-2 text-[#0E4D92] font-semibold hover:gap-3 transition-all duration-300">
+        Lihat Semua Paket
+        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[32px]">
+      <% const packages = [
+        { id: 1, name: 'Bali Tropical Getaway', duration: '4 Hari 3 Malam', location: 'Bali', image: 'https://images.unsplash.com/photo-1544644181-1484b3f8c0b4?auto=format&fit=crop&q=80', price: 'Rp 3.500.000' },
+        { id: 2, name: 'Sailing Komodo Premium', duration: '3 Hari 2 Malam', location: 'Labuan Bajo', image: 'https://images.unsplash.com/photo-1559628233-eb1b1a45564b?auto=format&fit=crop&q=80', price: 'Rp 4.800.000' },
+        { id: 3, name: 'Japan Sakura Explorer', duration: '7 Hari 6 Malam', location: 'Tokyo - Kyoto', image: 'https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&q=80', price: 'Rp 22.000.000' }
+      ]; %>
+
+      <% packages.forEach(pkg => { %>
+        <div class="bg-white rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-[8px] transition-all duration-300 flex flex-col">
+          <div class="relative h-[240px]">
+            <img src="<%= pkg.image %>" alt="<%= pkg.name %>" class="w-full h-full object-cover"/>
+            <div class="absolute top-4 left-4 bg-[#F4B400] text-[#212529] text-[14px] font-semibold px-3 py-1 rounded-[8px]">
+              Best Seller
+            </div>
+            <div class="absolute -bottom-5 right-6 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg cursor-pointer hover:scale-110 transition-transform">
+              <svg class="w-6 h-6 text-[#ADB5BD] hover:text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="flex items-center gap-4 mb-3 text-[#ADB5BD] text-[14px]">
+              <span class="flex items-center gap-1">
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <%= pkg.location %>
+              </span>
+              <span class="flex items-center gap-1">
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <%= pkg.duration %>
+              </span>
+            </div>
+            <h3 class="text-[24px] font-semibold text-[#212529] mb-4"><%= pkg.name %></h3>
+            <div class="mt-auto pt-6 border-t border-[#E9ECEF] flex justify-between items-center">
+              <div>
+                <p class="text-[14px] text-[#ADB5BD]">Harga</p>
+                <p class="text-[20px] font-semibold text-[#0E4D92]"><%= pkg.price %></p>
+              </div>
+              <button class="bg-[#0E4D92] text-white px-6 py-2.5 rounded-[999px] text-[14px] font-medium hover:scale-[1.03] transition-transform duration-300">
+                Detail
+              </button>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <a href="#" class="md:hidden mt-8 w-full flex justify-center items-center gap-2 text-[#0E4D92] font-semibold border border-[#0E4D92] py-3 rounded-full">
+      Lihat Semua Paket
+      <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- 5. WHY CHOOSE US -->
+<section class="py-[48px] md:py-[80px] lg:py-[120px] max-w-[1440px] mx-auto px-6 lg:px-[120px]">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-[64px] items-center">
+    <div>
+      <h2 class="text-[32px] md:text-[56px] font-semibold text-[#212529] mb-6 leading-tight">
+        Kenapa Memilih <span class="text-[#0E4D92]">Dertour</span>?
+      </h2>
+      <p class="text-[18px] text-[#495057] leading-[150%] mb-10">
+        Kami berdedikasi untuk memberikan pengalaman liburan terbaik dengan layanan profesional dan harga yang transparan.
+      </p>
+
+      <div class="space-y-6">
+        <!-- Item 1 -->
+        <div class="flex gap-4 items-start">
+          <div class="w-12 h-12 rounded-[16px] bg-[#E9ECEF] flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#0E4D92]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-[20px] font-semibold text-[#212529] mb-1">Aman & Terpercaya</h4>
+            <p class="text-[16px] text-[#495057]">Partner resmi dengan maskapai dan hotel terkemuka.</p>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div class="flex gap-4 items-start">
+          <div class="w-12 h-12 rounded-[16px] bg-[#E9ECEF] flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#0E4D92]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-[20px] font-semibold text-[#212529] mb-1">Paket Custom</h4>
+            <p class="text-[16px] text-[#495057]">Rancang perjalanan sesuai budget dan preferensi Anda.</p>
+          </div>
+        </div>
+        <!-- Item 3 -->
+        <div class="flex gap-4 items-start">
+          <div class="w-12 h-12 rounded-[16px] bg-[#E9ECEF] flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#0E4D92]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-[20px] font-semibold text-[#212529] mb-1">Guide Profesional</h4>
+            <p class="text-[16px] text-[#495057]">Pemandu lokal berpengalaman yang siap menemani perjalanan Anda.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics Block -->
+    <div class="bg-[#0E4D92] rounded-[32px] p-10 md:p-16 text-white relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 relative z-10">
+        <div><h3 class="text-[56px] font-semibold text-[#F4B400] mb-2">5000+</h3><p class="text-[18px] opacity-90">Happy Travelers</p></div>
+        <div><h3 class="text-[56px] font-semibold text-[#F4B400] mb-2">50+</h3><p class="text-[18px] opacity-90">Destinations</p></div>
+        <div><h3 class="text-[56px] font-semibold text-[#F4B400] mb-2">10+</h3><p class="text-[18px] opacity-90">Years Experience</p></div>
+        <div><h3 class="text-[56px] font-semibold text-[#F4B400] mb-2">24/7</h3><p class="text-[18px] opacity-90">Customer Support</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TESTIMONIALS -->
+<section class="bg-[#F8F9FA] py-[48px] md:py-[80px] lg:py-[120px]">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-[120px]">
+    <div class="text-center mb-[48px] md:mb-[64px]">
+      <h2 class="text-[32px] md:text-[56px] font-semibold text-[#212529] mb-4">Kata Mereka</h2>
+      <p class="text-[18px] text-[#495057] leading-[150%] max-w-[600px] mx-auto">
+        Ribuan pelanggan telah mempercayakan liburan mereka pada kami.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-[24px]">
+      <% const testimonials = [
+        { id: 1, name: 'Budi Santoso', rating: 5, review: 'Pengalaman luar biasa! Semua diurus dengan rapi oleh tim Dertour. Sangat merekomendasikan paket wisata ke Raja Ampat.', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80' },
+        { id: 2, name: 'Siti Aminah', rating: 5, review: 'Custom trip kami ke Jepang sangat berkesan. Itinerary fleksibel dan guide lokalnya sangat berpengetahuan.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80' },
+        { id: 3, name: 'Andi Wijaya', rating: 4, review: 'Harga sangat sepadan dengan fasilitas hotel dan transportasi yang diberikan. Liburan keluarga jadi bebas repot.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80' }
+      ]; %>
+
+      <% testimonials.forEach(testi => { %>
+        <div class="bg-white p-8 rounded-[24px] shadow-sm hover:-translate-y-[8px] transition-transform duration-300">
+          <div class="flex gap-1 mb-6">
+            <% for(let i = 0; i < 5; i++) { %>
+              <svg class="w-5 h-5 <%= i < testi.rating ? 'text-[#F4B400] fill-[#F4B400]' : 'text-[#E9ECEF]' %>"
+                   xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+              </svg>
+            <% } %>
+          </div>
+          <p class="text-[16px] text-[#495057] mb-8 italic">"<%= testi.review %>"</p>
+          <div class="flex items-center gap-4">
+            <img src="<%= testi.avatar %>" alt="<%= testi.name %>" class="w-12 h-12 rounded-full object-cover"/>
+            <div>
+              <h4 class="text-[16px] font-semibold text-[#212529]"><%= testi.name %></h4>
+              <p class="text-[14px] text-[#ADB5BD]">Traveler</p>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CUSTOM TRIP CTA -->
+<section class="py-[48px] md:py-[80px] lg:py-[120px] max-w-[1440px] mx-auto px-6 lg:px-[120px]">
+  <div class="bg-[#0077B6] rounded-[32px] overflow-hidden flex flex-col md:flex-row items-stretch">
+    <div class="flex-1 p-10 md:p-16 flex flex-col justify-center">
+      <div class="inline-block bg-[#F4B400] text-[#212529] font-semibold px-4 py-2 rounded-full text-[14px] mb-6 w-max">
+        Layanan Eksklusif
+      </div>
+      <h2 class="text-[32px] md:text-[48px] font-semibold text-white mb-6 leading-tight">
+        Ingin Rute Perjalanan Sendiri?
+      </h2>
+      <p class="text-[18px] text-white/90 leading-[150%] mb-10">
+        Beri tahu kami destinasi impian Anda, dan tim konsultan travel kami akan merancang itinerary yang sempurna, eksklusif hanya untuk Anda.
+      </p>
+      <button class="bg-white text-[#0E4D92] px-8 py-4 rounded-[999px] text-[16px] font-bold hover:scale-[1.03] transition-transform duration-300 w-max shadow-lg">
+        Buat Custom Trip
+      </button>
+    </div>
+    <div class="flex-1 hidden md:block relative min-h-[400px]">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&q=80"
+           alt="Traveler looking at map" class="absolute inset-0 w-full h-full object-cover"/>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#212529] text-[#E9ECEF] py-[80px]">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-[120px]">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      <div>
+        <div class="text-2xl font-bold text-white tracking-wide mb-6">DERTOUR</div>
+        <p class="text-[16px] text-[#ADB5BD] leading-[150%]">
+          Sahabat perjalanan Anda untuk menjelajahi keajaiban dunia dengan aman, nyaman, dan berkesan.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-[18px] font-semibold text-white mb-6">Perusahaan</h4>
+        <ul class="space-y-4">
+          <% ['Tentang Kami', 'Karir', 'Blog', 'Syarat & Ketentuan', 'Kebijakan Privasi'].forEach(link => { %>
+            <li><a href="#" class="text-[#ADB5BD] hover:text-[#F4B400] transition-colors"><%= link %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-[18px] font-semibold text-white mb-6">Layanan</h4>
+        <ul class="space-y-4">
+          <% ['Paket Wisata', 'Custom Trip', 'Corporate Travel', 'Pemesanan Hotel', 'Tiket Pesawat'].forEach(link => { %>
+            <li><a href="#" class="text-[#ADB5BD] hover:text-[#F4B400] transition-colors"><%= link %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-[18px] font-semibold text-white mb-6">Kontak</h4>
+        <ul class="space-y-4 text-[#ADB5BD]">
+          <li class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            Jl. Sudirman No. 123, Jakarta
+          </li>
+          <li class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Mon - Fri: 09:00 - 18:00
+          </li>
+          <li class="text-white mt-6 text-[20px] font-semibold">0800-1234-5678</li>
+          <li>hello@dertour.com</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-[#495057] pt-8 flex flex-col md:flex-row justify-between items-center text-[#ADB5BD] text-[14px]">
+      <p>&copy; 2026 Dertour Travel. All rights reserved.</p>
+      <div class="flex gap-6 mt-4 md:mt-0">
+        <a href="#" class="hover:text-white">Instagram</a>
+        <a href="#" class="hover:text-white">Facebook</a>
+        <a href="#" class="hover:text-white">Twitter</a>
+      </div>
+    </div>
+  </div>
+</footer>

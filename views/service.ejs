@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/public/css/output.css">
+    <!-- Tailwind CDN ditambahkan agar UI tetap render di preview saat ini -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Services - Kaulative</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+        }
+
+        /* Custom Scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFD600;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-[#FFD600] selection:text-[#0A0A0A]">
+    <header>
+        <!-- NAVBAR -->
+        <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent">
+            <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-[80px] h-20 flex items-center justify-between">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-6 h-6 bg-[#FFFFFF] relative overflow-hidden flex items-end justify-start">
+                        <div class="w-4 h-4 bg-[#0A0A0A] absolute top-0 right-0"></div>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">kaulative</span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center gap-8 text-[12px] font-medium tracking-wide uppercase text-[#737373]">
+                    <a href="index.html#about" class="hover:text-[#FFFFFF] transition-colors">About</a>
+                    <a href="services.html" class="text-[#FFFFFF] transition-colors">Services</a>
+                    <a href="index.html#portfolio" class="hover:text-[#FFFFFF] transition-colors">Portfolio</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#contact" class="inline-flex items-center justify-center bg-[#FFD600] hover:bg-[#E6C200] text-[#0A0A0A] font-semibold px-6 py-3 text-[12px] uppercase tracking-wide transition-colors">
+                        Contact Us 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="md:hidden text-[#FFFFFF]">
+                    <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    <svg id="close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-[#0A0A0A] border-b border-[#333333] px-5 py-6 flex-col gap-6">
+                <a href="index.html#about" class="text-lg font-medium text-[#737373] hover:text-[#FFFFFF]">About</a>
+                <a href="services.html" class="text-lg font-medium text-[#FFFFFF]">Services</a>
+                <a href="index.html#portfolio" class="text-lg font-medium text-[#737373] hover:text-[#FFFFFF]">Portfolio</a>
+                <a href="#contact" class="inline-flex items-center justify-center bg-[#FFD600] text-[#0A0A0A] font-semibold px-6 py-4 w-full mt-4">
+                    Contact Us
+                </a>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- Hero Section Services (Diadaptasi dari kode pilihan Anda) -->
+
+
+        <!-- Detailed Services List -->
+        <section id="detail-services" class="py-24 md:py-32 bg-[#0A0A0A]">
+            <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-[80px]">
+                
+                <!-- Service Item 01 -->
+                <div class="flex flex-col lg:flex-row gap-10 lg:gap-20 border-t border-[#333333] pt-16 pb-24 group">
+                    <div class="lg:w-1/3">
+                        <div class="text-[#FFD600] text-[4rem] font-bold leading-none mb-4 group-hover:text-[#FFFFFF] transition-colors duration-500">01</div>
+                        <h3 class="text-[2rem] md:text-[2.5rem] font-semibold leading-[1.2] text-[#FFFFFF]">Digital Marketing</h3>
+                    </div>
+                    <div class="lg:w-2/3">
+                        <p class="text-[#737373] text-[1.125rem] leading-relaxed mb-10 max-w-2xl">
+                            Di era digital, kehadiran saja tidak cukup. Anda membutuhkan strategi pemasaran yang terukur, presisi, dan mampu menembus kebisingan pasar. Kami merancang kampanye data-driven yang mengoptimalkan ROI dan meningkatkan akuisisi pelanggan secara agresif.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">Social Media Management</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Pengelolaan akun media sosial, content planning, dan community engagement yang konsisten.</p>
+                            </div>
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">Performance Ads (SEM/SMM)</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Iklan tertarget di Google, Meta, dan TikTok Ads untuk mendorong konversi maksimal.</p>
+                            </div>
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">Search Engine Optimization (SEO)</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Optimasi organik untuk memastikan brand Anda mendominasi halaman pertama mesin pencari.</p>
+                            </div>
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">Email Marketing</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Retensi pelanggan dan promosi personalisasi melalui kampanye email yang strategis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Item 02 -->
+                <div class="flex flex-col lg:flex-row gap-10 lg:gap-20 border-t border-[#333333] pt-16 pb-24 group">
+                    <div class="lg:w-1/3">
+                        <div class="text-[#FFD600] text-[4rem] font-bold leading-none mb-4 group-hover:text-[#FFFFFF] transition-colors duration-500">02</div>
+                        <h3 class="text-[2rem] md:text-[2.5rem] font-semibold leading-[1.2] text-[#FFFFFF]">Brand Identity</h3>
+                    </div>
+                    <div class="lg:w-2/3">
+                        <p class="text-[#737373] text-[1.125rem] leading-relaxed mb-10 max-w-2xl">
+                            Merek yang kuat adalah pondasi bisnis yang bertahan lama. Kami mendalami inti bisnis Anda untuk menciptakan identitas visual dan pesan yang tak hanya indah secara estetika, tetapi juga memiliki karakter, resonansi emosional, dan konsistensi di setiap titik kontak.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">Logo & Visual System</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Desain logo, palet warna, dan tipografi yang mencerminkan nilai inti perusahaan Anda.</p>
+                            </div>
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">Brand Guidelines</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Buku panduan komprehensif untuk memastikan konsistensi merek di semua platform.</p>
+                            </div>
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">Packaging Design</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Desain kemasan produk yang fungsional, menarik perhatian, dan meningkatkan nilai jual.</p>
+                            </div>
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">Copywriting & Brand Voice</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Menentukan gaya bahasa dan penceritaan merek yang unik dan persuasif.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Item 03 -->
+                <div class="flex flex-col lg:flex-row gap-10 lg:gap-20 border-t border-[#333333] pt-16 pb-16 group">
+                    <div class="lg:w-1/3">
+                        <div class="text-[#FFD600] text-[4rem] font-bold leading-none mb-4 group-hover:text-[#FFFFFF] transition-colors duration-500">03</div>
+                        <h3 class="text-[2rem] md:text-[2.5rem] font-semibold leading-[1.2] text-[#FFFFFF]">Web Development</h3>
+                    </div>
+                    <div class="lg:w-2/3">
+                        <p class="text-[#737373] text-[1.125rem] leading-relaxed mb-10 max-w-2xl">
+                            Website Anda adalah markas digital utama. Kami membangun platform web yang tidak sekadar berfungsi layaknya brosur online, melainkan mesin konversi yang interaktif. Fokus kami pada kecepatan, responsivitas, dan pengalaman pengguna (UI/UX) yang mulus.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">UI/UX Design</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Pembuatan wireframe dan antarmuka interaktif yang intuitif bagi pengguna.</p>
+                            </div>
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">Corporate Websites</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Situs profil perusahaan yang elegan, responsif, dan mencerminkan profesionalisme.</p>
+                            </div>
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">E-Commerce Development</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Toko online yang terintegrasi dengan sistem pembayaran dan manajemen inventaris.</p>
+                            </div>
+                            <div class="border-l border-[#333333] pl-4 hover:border-[#FFD600] transition-colors">
+                                <h5 class="text-[#FFFFFF] font-medium mb-2 text-lg">Web Applications</h5>
+                                <p class="text-[#737373] text-sm leading-relaxed">Pengembangan aplikasi berbasis web khusus yang kompleks dan scalable.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    <footer>
+        <div class="bg-[#0A0A0A] border-t border-[#333333] pt-16 pb-8">
+            <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-[80px]">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-16">
+                    <div class="md:col-span-2">
+                        <a href="index.html" class="flex items-center gap-2 mb-6">
+                            <div class="w-6 h-6 bg-[#FFFFFF] relative overflow-hidden flex items-end justify-start">
+                                <div class="w-4 h-4 bg-[#0A0A0A] absolute top-0 right-0"></div>
+                            </div>
+                            <span class="text-2xl font-bold tracking-tight">kaulative</span>
+                        </a>
+                        <p class="text-[#737373] max-w-sm text-base">
+                            Agensi kreatif dan pemasaran digital yang berfokus pada hasil, estetika, dan inovasi.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-[12px] text-[#FFFFFF] font-medium uppercase tracking-wide mb-6">Navigasi</h4>
+                        <ul class="flex flex-col gap-4 text-[#737373]">
+                            <li><a href="index.html#about" class="hover:text-[#FFD600] transition-colors">Tentang Kami</a></li>
+                            <li><a href="services.html" class="hover:text-[#FFD600] transition-colors">Layanan</a></li>
+                            <li><a href="index.html#portfolio" class="hover:text-[#FFD600] transition-colors">Portofolio</a></li>
+                            <li><a href="#contact" class="hover:text-[#FFD600] transition-colors">Kontak</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-[12px] text-[#FFFFFF] font-medium uppercase tracking-wide mb-6">Sosial Media</h4>
+                        <ul class="flex flex-col gap-4 text-[#737373]">
+                            <li><a href="#" class="hover:text-[#FFD600] transition-colors">Instagram</a></li>
+                            <li><a href="#" class="hover:text-[#FFD600] transition-colors">LinkedIn</a></li>
+                            <li><a href="#" class="hover:text-[#FFD600] transition-colors">Behance</a></li>
+                            <li><a href="#" class="hover:text-[#FFD600] transition-colors">Dribbble</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="border-t border-[#333333] pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[12px] text-[#737373]">
+                    <p>&copy; <span id="current-year"></span> Kaulative Digital Agency. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#" class="hover:text-[#FFFFFF] transition-colors">Privacy Policy</a>
+                        <a href="#" class="hover:text-[#FFFFFF] transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts (Menu, Scroll, Year) -->
+    <script>
+        // Set dynamic year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-[#0A0A0A]/95', 'backdrop-blur-md', 'border-b', 'border-[#333333]');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.add('bg-transparent');
+                navbar.classList.remove('bg-[#0A0A0A]/95', 'backdrop-blur-md', 'border-b', 'border-[#333333]');
+            }
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Close Mobile Menu on Link Click
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+
+</html>
