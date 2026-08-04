@@ -5,21 +5,452 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/public/css/output.css">
-    <title>Kaulative - About</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>About Us - Kaulative</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFD600;
+        }
+
+        /* navbar hide/show saat scroll */
+        #navbar {
+            transition: transform 0.4s ease-in-out, background-color 0.3s ease;
+        }
+
+        #navbar.navbar-hidden {
+            transform: translateY(-120%);
+        }
+
+        /* animasi reveal untuk tiap section */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .reveal-section.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TAMBAHAN: style link nav yang sedang aktif */
+        .nav-link.active {
+            color: #FFD600;
+        }
+
+        .nav-link-desktop.active {
+            color: #FFD600;
+            background-color: rgba(255, 214, 0, 0.12);
+            border-radius: 9999px;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+    </style>
 </head>
 
-<body>
-    <header>
-
-    </header>
+<body class="selection:bg-[#FFD600] selection:text-[#0A0A0A]">
+    
+<%- include('partials/navbar') %>
     <main>
-        <section>
+        <!-- Hero Section About (Sesuai Template Terang) -->
+        <section class="reveal-section relative min-h-[750px] h-screen flex flex-col overflow-hidden bg-[#F5F5F5]">
 
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop"
+                    alt="Creative agency workspace" class="w-full h-full object-cover grayscale" />
+                <!-- Dark overlay agar teks putih tetap terbaca -->
+                <div class="absolute inset-0 bg-[#0A0A0A]/50"></div>
+                <!-- Gradasi hitam pekat di bagian bawah, blend ke section berikutnya -->
+                <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/70 to-transparent"></div>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 flex-1 max-w-[1440px] mx-auto px-5 md:px-10 lg:px-[80px] w-full flex flex-col items-center justify-center text-center pt-24">
+                <!-- Caption / Label -->
+                <div class="text-[12px] font-medium tracking-[0.05em] uppercase text-[#FFD600] mb-6">
+                    Mengenal Kami Lebih Dekat
+                </div>
+
+                <!-- Hero Title (Display) -->
+                <h1 class="text-[#FFFFFF] tracking-tight mb-8 drop-shadow-md" style="font-family: 'Inter', sans-serif;">
+                    <span class="block italic font-normal" style="font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15;">
+                        The Story Behind
+                    </span>
+                    <span class="block font-extrabold" style="font-size: clamp(2.5rem, 6.5vw, 4.5rem); line-height: 1.1;">
+                        Kaulative Agency
+                    </span>
+                </h1>
+
+                <!-- Primary CTA -->
+                <a href="#our-vision"
+                    class="inline-flex items-center gap-3 bg-[#FFFFFF] hover:bg-gray-200 text-[#0A0A0A] font-semibold pl-6 pr-2 py-2 text-[14px] rounded-full shadow-lg transition-colors">
+                    Pelajari Kisah Kami
+                    <span class="w-8 h-8 rounded-full bg-[#0A0A0A] flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14" />
+                            <path d="m19 12-7 7-7-7" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+
+            <!-- Floating Photo Cards (Tim/Proses Kreatif) -->
+            <div class="relative z-20 w-full max-w-[900px] mx-auto px-5 pb-10 md:pb-16">
+                <div class="relative flex items-end justify-center h-[180px] md:h-[220px]">
+
+                    <!-- Card 1: Photo Kiri -->
+                    <div class="absolute left-1/2 -translate-x-[125%] md:-translate-x-[135%] bottom-0 w-[150px] md:w-[180px] h-[170px] md:h-[200px] rounded-2xl overflow-hidden shadow-2xl border-4 border-[#1A1A1A] -rotate-6 hidden sm:block">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=2070&auto=format&fit=crop"
+                            alt="Brainstorming Session" class="w-full h-full object-cover" />
+                    </div>
+
+                    <!-- Card 2: Photo Tengah -->
+                    <div class="absolute left-1/2 -translate-x-1/2 bottom-4 w-[160px] md:w-[190px] h-[190px] md:h-[220px] rounded-2xl overflow-hidden shadow-2xl border-4 border-[#FFD600] z-10">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop"
+                            alt="Data and Strategy" class="w-full h-full object-cover" />
+                    </div>
+
+                    <!-- Card 3: Photo Kanan -->
+                    <div class="absolute left-1/2 translate-x-[25%] md:translate-x-[35%] bottom-0 w-[150px] md:w-[180px] h-[170px] md:h-[200px] rounded-2xl overflow-hidden shadow-2xl border-4 border-[#1A1A1A] rotate-6 hidden sm:block">
+                        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1964&auto=format&fit=crop"
+                            alt="Design Process" class="w-full h-full object-cover grayscale" />
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Visi & Misi Section -->
+        <section id="our-vision" class="reveal-section py-24 md:py-32 bg-[#0A0A0A] border-b border-[#333333]">
+            <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-[80px] text-center max-w-4xl flex flex-col items-center">
+                <div class="px-4 py-1 border border-[#333333] text-[12px] text-[#737373] tracking-wide uppercase mb-10 rounded-full">
+                    Visi & Misi Kami
+                </div>
+                <h3 class="text-[1.5rem] md:text-[2.5rem] font-medium leading-[1.4] text-[#737373]">
+                    <span class="text-[#FFFFFF]">Kami tidak sekadar mendesain, kami memecahkan masalah.</span> Kaulative lahir dari keyakinan bahwa <span class="text-[#FFFFFF]">estetika visual dan data analitik</span> harus berjalan beriringan untuk menciptakan dampak bisnis yang nyata.
+                </h3>
+                
+                <div class="mt-16 flex flex-col md:flex-row gap-10 text-left w-full border-t border-[#333333] pt-12">
+                    <div class="md:w-1/2">
+                        <h4 class="text-[#FFD600] font-bold text-xl mb-4">Misi</h4>
+                        <p class="text-[#737373] leading-relaxed">Memberdayakan brand untuk menemukan suara otentik mereka di lanskap digital melalui strategi inovatif, desain berkelas, dan eksekusi yang berorientasi pada hasil.</p>
+                    </div>
+                    <div class="md:w-1/2 border-t md:border-t-0 md:border-l border-[#333333] pt-6 md:pt-0 md:pl-10">
+                        <h4 class="text-[#FFD600] font-bold text-xl mb-4">Visi</h4>
+                        <p class="text-[#737373] leading-relaxed">Menjadi partner kreatif dan pemasaran digital terdepan di Asia Tenggara yang menetapkan standar baru dalam konvergensi seni dan teknologi bisnis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nilai Inti (Core Values) -->
+        <section id="core-values" class="reveal-section py-24 md:py-32 bg-[#0A0A0A]">
+            <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-[80px]">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                    <div>
+                        <h2 class="text-[2rem] md:text-[3rem] font-semibold leading-[1.2] mb-4">Nilai Inti</h2>
+                        <p class="text-[#737373] text-[1.125rem]">Prinsip fundamental yang memandu setiap baris kode dan piksel yang kami buat.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Value Card 1 -->
+                    <div class="bg-[#1A1A1A] p-8 md:p-10 border border-[#333333] group hover:border-[#FFD600] transition-colors duration-300 rounded-2xl">
+                        <div class="text-[#FFD600] text-4xl font-bold mb-8">01</div>
+                        <h4 class="text-[1.25rem] font-medium leading-[1.4] mb-4 text-[#FFFFFF]">Inovasi Konstan</h4>
+                        <p class="text-[#737373] text-base leading-relaxed">
+                            Kami menolak status quo. Dunia digital bergerak cepat, dan kami terus beradaptasi dengan teknologi serta tren desain terbaru untuk menjaga klien kami tetap di depan.
+                        </p>
+                    </div>
+
+                    <!-- Value Card 2 -->
+                    <div class="bg-[#1A1A1A] p-8 md:p-10 border border-[#333333] group hover:border-[#FFD600] transition-colors duration-300 rounded-2xl">
+                        <div class="text-[#FFD600] text-4xl font-bold mb-8">02</div>
+                        <h4 class="text-[1.25rem] font-medium leading-[1.4] mb-4 text-[#FFFFFF]">Estetika Fungsional</h4>
+                        <p class="text-[#737373] text-base leading-relaxed">
+                            Desain yang baik tidak hanya terlihat indah, tetapi harus berfungsi secara optimal. Kami memadukan keindahan UI dengan UX yang mulus tanpa gesekan.
+                        </p>
+                    </div>
+
+                    <!-- Value Card 3 -->
+                    <div class="bg-[#1A1A1A] p-8 md:p-10 border border-[#333333] group hover:border-[#FFD600] transition-colors duration-300 rounded-2xl">
+                        <div class="text-[#FFD600] text-4xl font-bold mb-8">03</div>
+                        <h4 class="text-[1.25rem] font-medium leading-[1.4] mb-4 text-[#FFFFFF]">Kemitraan Transparan</h4>
+                        <p class="text-[#737373] text-base leading-relaxed">
+                            Klien kami adalah mitra. Kami percaya pada komunikasi yang terbuka, pelaporan data yang jujur, dan kolaborasi erat dari awal hingga akhir proyek.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tim Kami -->
+        <section id="team" class="reveal-section py-24 md:py-32 bg-[#0A0A0A] border-t border-[#333333]">
+            <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-[80px]">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                    <div>
+                        <div class="px-4 py-1 inline-block border border-[#333333] text-[12px] text-[#737373] tracking-wide uppercase mb-6 rounded-full">
+                            Orang-orang di Balik Layar
+                        </div>
+                        <h2 class="text-[2rem] md:text-[3rem] font-semibold leading-[1.2] max-w-2xl">
+                            Bertemu dengan para <span class="text-[#737373]">pemikir kreatif, ahli strategi, dan teknolog</span> kami.
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Grid Team -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
+                    <!-- Team Member 1 -->
+                    <div class="group relative overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop" alt="CEO" class="w-full aspect-[3/4] object-cover grayscale transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent opacity-80 flex flex-col justify-end p-6">
+                            <h4 class="text-white text-lg font-semibold">Adrian Pratama</h4>
+                            <p class="text-[#FFD600] text-sm">Founder & CEO</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Team Member 2 -->
+                    <div class="group relative overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976&auto=format&fit=crop" alt="Creative Director" class="w-full aspect-[3/4] object-cover grayscale transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent opacity-80 flex flex-col justify-end p-6">
+                            <h4 class="text-white text-lg font-semibold">Sarah Wijaya</h4>
+                            <p class="text-[#FFD600] text-sm">Creative Director</p>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 3 -->
+                    <div class="group relative overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop" alt="Head of Marketing" class="w-full aspect-[3/4] object-cover grayscale transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent opacity-80 flex flex-col justify-end p-6">
+                            <h4 class="text-white text-lg font-semibold">Kevin Mahendra</h4>
+                            <p class="text-[#FFD600] text-sm">Head of Marketing</p>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 4 -->
+                    <div class="group relative overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop" alt="Lead Developer" class="w-full aspect-[3/4] object-cover grayscale transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent opacity-80 flex flex-col justify-end p-6">
+                            <h4 class="text-white text-lg font-semibold">Nadia Larasati</h4>
+                            <p class="text-[#FFD600] text-sm">Lead Developer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- contact CTA -->
+        <section id="contact-cta" class="reveal-section py-24 md:py-32 bg-[#FFD600] text-[#0A0A0A]">
+            <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-[80px] flex flex-col md:flex-row justify-between items-center gap-10">
+                <div class="max-w-2xl">
+                    <h2 class="text-[2rem] md:text-[4rem] font-bold leading-[1.1] mb-6">
+                        Siap mendominasi era digital?
+                    </h2>
+                    <p class="text-[1.125rem] md:text-[1.25rem] font-medium opacity-80">
+                        Mari diskusikan visi Anda dan ubah menjadi kenyataan bersama tim ahli kami.
+                    </p>
+                </div>
+                <div>
+                    <a href="contact.html" class="inline-flex items-center justify-center bg-[#0A0A0A] text-[#FFFFFF] font-semibold px-8 py-5 text-[14px] uppercase tracking-wider hover:bg-[#1A1A1A] transition-colors rounded-full">
+                        Mulai Proyek
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="ml-3 text-[#FFD600]">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
         </section>
     </main>
-    <footer>
 
+    <footer>
+        <div class="bg-[#0A0A0A] border-t border-[#333333] pt-16 pb-8">
+            <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-[80px]">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-16">
+                    <div class="md:col-span-2">
+                        <a href="index.html" class="flex items-center gap-2 mb-6">
+                            <div class="w-6 h-6 bg-[#FFFFFF] relative overflow-hidden flex items-end justify-start">
+                                <div class="w-4 h-4 bg-[#0A0A0A] absolute top-0 right-0"></div>
+                            </div>
+                            <span class="text-2xl font-bold tracking-tight">kaulative</span>
+                        </a>
+                        <p class="text-[#737373] max-w-sm text-base">
+                            Agensi kreatif dan pemasaran digital yang berfokus pada hasil, estetika, dan inovasi.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-[12px] text-[#FFFFFF] font-medium uppercase tracking-wide mb-6">Navigasi</h4>
+                        <ul class="flex flex-col gap-4 text-[#737373]">
+                            <li><a href="index.html" class="hover:text-[#FFD600] transition-colors">Beranda</a></li>
+                            <li><a href="about.html" class="hover:text-[#FFD600] transition-colors">Tentang Kami</a></li>
+                            <li><a href="services.html" class="hover:text-[#FFD600] transition-colors">Layanan</a></li>
+                            <li><a href="portfolio.html" class="hover:text-[#FFD600] transition-colors">Portofolio</a></li>
+                            <li><a href="contact.html" class="hover:text-[#FFD600] transition-colors">Kontak</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-[12px] text-[#FFFFFF] font-medium uppercase tracking-wide mb-6">Sosial Media</h4>
+                        <ul class="flex flex-col gap-4 text-[#737373]">
+                            <li><a href="#" class="hover:text-[#FFD600] transition-colors">Instagram</a></li>
+                            <li><a href="#" class="hover:text-[#FFD600] transition-colors">LinkedIn</a></li>
+                            <li><a href="#" class="hover:text-[#FFD600] transition-colors">Behance</a></li>
+                            <li><a href="#" class="hover:text-[#FFD600] transition-colors">Dribbble</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="border-t border-[#333333] pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[12px] text-[#737373]">
+                    <p>&copy; <span id="current-year"></span> Kaulative Digital Agency. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#" class="hover:text-[#FFFFFF] transition-colors">Privacy Policy</a>
+                        <a href="#" class="hover:text-[#FFFFFF] transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </footer>
+
+    <!-- Interactive Scripts (Menu, Scroll, Year, Animation) -->
+    <script>
+        // Set dynamic year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+
+        // state untuk deteksi arah scroll (naik/turun)
+        let lastScrollY = window.scrollY;
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY > 50) {
+                navbar.classList.add('bg-[#0A0A0A]/95', 'backdrop-blur-md', 'border-b', 'border-[#333333]');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.add('bg-transparent');
+                navbar.classList.remove('bg-[#0A0A0A]/95', 'backdrop-blur-md', 'border-b', 'border-[#333333]');
+            }
+
+            // sembunyikan navbar saat scroll ke bawah, tampilkan saat scroll ke atas
+            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                // scroll ke bawah -> sembunyikan
+                navbar.classList.add('navbar-hidden');
+                // tutup mobile menu kalau lagi terbuka
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            } else {
+                // scroll ke atas -> tampilkan
+                navbar.classList.remove('navbar-hidden');
+            }
+
+            lastScrollY = currentScrollY;
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Close Mobile Menu on Link Click
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+
+        // Scroll reveal animation untuk tiap section
+        const revealSections = document.querySelectorAll('.reveal-section');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target); // animasi hanya sekali
+                }
+            });
+        }, {
+            threshold: 0.01
+        });
+
+        revealSections.forEach((section) => revealObserver.observe(section));
+
+
+        // === TAMBAHAN: Set active nav link berdasarkan halaman yang sedang dibuka ===
+        (function setActiveNavLink() {
+            let currentPath = window.location.pathname;
+
+            // normalisasi: anggap "/index.html" sama dengan "/" (home)
+            if (currentPath === '/index.html' || currentPath === '') {
+                currentPath = '/';
+            }
+
+            // hapus trailing slash kecuali untuk root "/"
+            if (currentPath.length > 1 && currentPath.endsWith('/')) {
+                currentPath = currentPath.slice(0, -1);
+            }
+
+            const allNavLinks = document.querySelectorAll('.nav-link, .nav-link-desktop');
+
+            allNavLinks.forEach((link) => {
+                let linkPath = link.getAttribute('href');
+
+                if (linkPath.length > 1 && linkPath.endsWith('/')) {
+                    linkPath = linkPath.slice(0, -1);
+                }
+
+                if (linkPath === currentPath) {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.classList.remove('active');
+                    link.removeAttribute('aria-current');
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

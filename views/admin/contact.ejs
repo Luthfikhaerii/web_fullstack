@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaulative - Admin Dashboard</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === COLOR PALETTE (SISTEM WARNA) === */
+        :root {
+            /* Primary (Accent) */
+            --brand-yellow: #FFD600;
+            --yellow-hover: #E6C200;
+            
+            /* Neutral (Dark - Dominant) */
+            --rich-black: #0A0A0A;
+            --dark-gray: #1A1A1A;
+            --muted-gray: #737373;
+            
+            /* Neutral (Light - Contrast) */
+            --pure-white: #FFFFFF;
+            --off-white: #F5F5F5;
+            
+            /* Additional Utilities */
+            --border-color: #2A2A2A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--rich-black);
+            color: var(--pure-white);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 260px;
+            background-color: var(--rich-black);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 24px 20px;
+        }
+
+        .brand-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--pure-white);
+            margin-bottom: 40px;
+            padding-left: 10px;
+            letter-spacing: 1px;
+        }
+
+        .brand-logo span {
+            color: var(--brand-yellow);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-item {
+            padding: 14px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted-gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+            width: 24px;
+        }
+
+        .nav-item:hover {
+            background-color: var(--dark-gray);
+            color: var(--pure-white);
+        }
+
+        .nav-item.active {
+            background-color: var(--dark-gray);
+            color: var(--brand-yellow);
+            border-left: 4px solid var(--brand-yellow);
+        }
+
+        /* === MAIN CONTENT === */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 24px 40px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .page-title h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--pure-white);
+        }
+
+        .page-title p {
+            color: var(--muted-gray);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-yellow);
+            color: var(--rich-black);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--yellow-hover);
+        }
+
+        .profile-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--muted-gray);
+            background-image: url('https://i.pravatar.cc/150?img=11'); /* Placeholder image */
+            background-size: cover;
+        }
+
+        .profile-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .profile-role {
+            font-size: 12px;
+            color: var(--brand-yellow);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background-color: var(--dark-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: rgba(255, 214, 0, 0.1);
+            color: var(--brand-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .stat-title {
+            color: var(--muted-gray);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--pure-white);
+        }
+
+        /* Content Area (Similar to reference empty state) */
+        .content-area-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .content-panel {
+            background-color: var(--dark-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .empty-state-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: rgba(255, 214, 0, 0.05);
+            color: var(--brand-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--pure-white);
+        }
+        
+        .empty-state-sub {
+            color: var(--muted-gray);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand-logo">
+            Kaulative<span>.</span>
+        </div>
+        
+        <ul class="nav-menu" id="navMenu">
+            <li class="nav-item active">
+                <i class="fas fa-border-all"></i> Dashboard
+            </li>
+            <li class="nav-item">
+                <i class="fas fa-layer-group"></i> Content
+            </li>
+            <li class="nav-item">
+                <i class="fas fa-newspaper"></i> Article
+            </li>
+            <li class="nav-item">
+                <i class="fas fa-briefcase"></i> Portofolio
+            </li>
+            <li class="nav-item">
+                <i class="fas fa-envelope"></i> Contact
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+                <p>Welcome back to Kaulative Admin</p>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn-primary">
+                    <i class="fas fa-plus"></i> New Post
+                </button>
+                <div class="profile-wrapper">
+                    <div class="profile-img"></div>
+                    <div>
+                        <div class="profile-name">Admin</div>
+                        <div class="profile-role">Superuser</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Grid (Meniru struktur card atas pada image_8fa9c0.png) -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                <div class="stat-title">Total Content</div>
+                <div class="stat-value">124</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-newspaper"></i></div>
+                <div class="stat-title">Published Articles</div>
+                <div class="stat-value">48</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                <div class="stat-title">Active Portofolio</div>
+                <div class="stat-value">12</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+                <div class="stat-title">Unread Messages</div>
+                <div class="stat-value">03</div>
+            </div>
+        </div>
+
+        <!-- Main Workspace (Meniru area kosong besar pada image_8fa9c0.png) -->
+        <div class="content-area-grid">
+            <div class="content-panel">
+                <div class="empty-state-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="empty-state-text">No Recent Activity Found</div>
+                <div class="empty-state-sub">Start by managing your content or uploading a new portfolio.</div>
+            </div>
+            
+            <div class="content-panel">
+                <div class="empty-state-icon">
+                    <i class="fas fa-inbox"></i>
+                </div>
+                <div class="empty-state-text">No New Contacts</div>
+                <div class="empty-state-sub">Inbox is clear.</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script untuk interaksi Sidebar -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const pageTitle = document.querySelector('.page-title h1');
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    // Add active class to clicked
+                    this.classList.add('active');
+                    
+                    // Update header title based on sidebar selection
+                    const titleText = this.textContent.trim();
+                    pageTitle.textContent = titleText;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

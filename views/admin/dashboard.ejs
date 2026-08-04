@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaulative - Admin Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        // Tailwind Configuration untuk berjaga-jaga, 
+        // tapi kita juga menggunakan arbitrary values di class langsung.
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0A0A0A] text-white flex h-screen overflow-hidden font-sans">
+
+    <!-- Sidebar -->
+    <aside class="w-[260px] bg-[#0A0A0A] border-r border-[#2A2A2A] flex flex-col py-6 px-5 shrink-0 transition-all">
+        <div class="text-2xl font-bold text-white mb-10 pl-2 tracking-wide">
+            Kaulative<span class="text-[#FFD600]">.</span>
+        </div>
+        
+        <ul class="flex flex-col gap-2" id="navMenu">
+            <!-- Navigation Items -->
+            <!-- Active item memiliki border-[#FFD600], text-[#FFD600], bg-[#1A1A1A] -->
+            <li class="nav-item active px-4 py-3.5 rounded-lg cursor-pointer flex items-center gap-3 bg-[#1A1A1A] text-[#FFD600] border-l-4 border-[#FFD600] font-medium transition-all duration-300">
+                <i class="fas fa-border-all w-5 text-center text-lg"></i> Dashboard
+            </li>
+            
+            <li class="nav-item px-4 py-3.5 rounded-lg cursor-pointer flex items-center gap-3 text-[#737373] border-l-4 border-transparent hover:bg-[#1A1A1A] hover:text-white font-medium transition-all duration-300">
+                <i class="fas fa-layer-group w-5 text-center text-lg"></i> Content
+            </li>
+            
+            <li class="nav-item px-4 py-3.5 rounded-lg cursor-pointer flex items-center gap-3 text-[#737373] border-l-4 border-transparent hover:bg-[#1A1A1A] hover:text-white font-medium transition-all duration-300">
+                <i class="fas fa-newspaper w-5 text-center text-lg"></i> Article
+            </li>
+            
+            <li class="nav-item px-4 py-3.5 rounded-lg cursor-pointer flex items-center gap-3 text-[#737373] border-l-4 border-transparent hover:bg-[#1A1A1A] hover:text-white font-medium transition-all duration-300">
+                <i class="fas fa-briefcase w-5 text-center text-lg"></i> Portofolio
+            </li>
+            
+            <li class="nav-item px-4 py-3.5 rounded-lg cursor-pointer flex items-center gap-3 text-[#737373] border-l-4 border-transparent hover:bg-[#1A1A1A] hover:text-white font-medium transition-all duration-300">
+                <i class="fas fa-envelope w-5 text-center text-lg"></i> Contact
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-y-auto p-6 md:p-10">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 id="pageTitle" class="text-2xl font-semibold text-white">Dashboard</h1>
+                <p class="text-[#737373] text-sm mt-1">Welcome back to Kaulative Admin</p>
+            </div>
+            
+            <div class="flex items-center gap-5">
+                <button class="bg-[#FFD600] hover:bg-[#E6C200] text-[#0A0A0A] px-5 py-2.5 rounded-md font-semibold transition-colors flex items-center gap-2 shadow-sm">
+                    <i class="fas fa-plus"></i> New Post
+                </button>
+                <div class="flex items-center gap-3 border-l border-[#2A2A2A] pl-5">
+                    <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="w-10 h-10 rounded-full bg-[#737373] object-cover border border-[#2A2A2A]">
+                    <div class="hidden sm:block">
+                        <div class="text-sm font-medium text-white">Admin</div>
+                        <div class="text-xs text-[#FFD600]">Superuser</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+            <div class="bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-5 flex flex-col gap-3 transition-transform hover:-translate-y-1 duration-300">
+                <div class="w-10 h-10 rounded-lg bg-[#FFD600]/10 text-[#FFD600] flex items-center justify-center text-lg">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <div class="text-[#737373] text-[13px] font-medium">Total Content</div>
+                <div class="text-2xl font-bold text-white">124</div>
+            </div>
+            
+            <div class="bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-5 flex flex-col gap-3 transition-transform hover:-translate-y-1 duration-300">
+                <div class="w-10 h-10 rounded-lg bg-[#FFD600]/10 text-[#FFD600] flex items-center justify-center text-lg">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <div class="text-[#737373] text-[13px] font-medium">Published Articles</div>
+                <div class="text-2xl font-bold text-white">48</div>
+            </div>
+            
+            <div class="bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-5 flex flex-col gap-3 transition-transform hover:-translate-y-1 duration-300">
+                <div class="w-10 h-10 rounded-lg bg-[#FFD600]/10 text-[#FFD600] flex items-center justify-center text-lg">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="text-[#737373] text-[13px] font-medium">Active Portofolio</div>
+                <div class="text-2xl font-bold text-white">12</div>
+            </div>
+            
+            <div class="bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-5 flex flex-col gap-3 transition-transform hover:-translate-y-1 duration-300">
+                <div class="w-10 h-10 rounded-lg bg-[#FFD600]/10 text-[#FFD600] flex items-center justify-center text-lg">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="text-[#737373] text-[13px] font-medium">Unread Messages</div>
+                <div class="text-2xl font-bold text-white">03</div>
+            </div>
+        </div>
+
+        <!-- Main Workspace / Empty States -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 flex-1">
+            <!-- Kolom Lebar (2/3) -->
+            <div class="lg:col-span-2 bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-10 flex flex-col items-center justify-center min-h-[400px]">
+                <div class="w-20 h-20 rounded-full bg-[#FFD600]/5 text-[#FFD600] flex items-center justify-center text-3xl mb-5">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="text-lg font-semibold text-white">No Recent Activity Found</div>
+                <div class="text-[#737373] text-sm mt-2 text-center max-w-sm">Start by managing your content or uploading a new portfolio to display here.</div>
+            </div>
+            
+            <!-- Kolom Sempit (1/3) -->
+            <div class="lg:col-span-1 bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl p-10 flex flex-col items-center justify-center min-h-[400px]">
+                <div class="w-20 h-20 rounded-full bg-[#FFD600]/5 text-[#FFD600] flex items-center justify-center text-3xl mb-5">
+                    <i class="fas fa-inbox"></i>
+                </div>
+                <div class="text-lg font-semibold text-white">No New Contacts</div>
+                <div class="text-[#737373] text-sm mt-2 text-center">Inbox is clear.</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Interaksi JavaScript untuk Tailwind CSS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const pageTitle = document.getElementById('pageTitle');
+
+            // Class list untuk state aktif & tidak aktif berdasarkan Tailwind
+            const activeClasses = ['bg-[#1A1A1A]', 'text-[#FFD600]', 'border-[#FFD600]'];
+            const inactiveClasses = ['text-[#737373]', 'border-transparent', 'hover:bg-[#1A1A1A]', 'hover:text-white'];
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // 1. Reset semua menu ke state tidak aktif
+                    navItems.forEach(nav => {
+                        nav.classList.remove('active', ...activeClasses);
+                        nav.classList.add(...inactiveClasses);
+                    });
+                    
+                    // 2. Set menu yang diklik menjadi aktif
+                    this.classList.remove(...inactiveClasses);
+                    this.classList.add('active', ...activeClasses);
+                    
+                    // 3. Ubah judul halaman sesuai dengan menu yang diklik
+                    const titleText = this.textContent.trim();
+                    pageTitle.textContent = titleText;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

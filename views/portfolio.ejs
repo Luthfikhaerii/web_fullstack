@@ -10,25 +10,51 @@
     <title>Portfolio - Kaulative</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-        
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: #0A0A0A;
             color: #FFFFFF;
         }
 
-        /* Custom Scrollbar for dark theme */
         ::-webkit-scrollbar {
             width: 10px;
         }
-        ::-webkit-scrollbar-track {
-            background: #0A0A0A;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #333333;
-        }
+
         ::-webkit-scrollbar-thumb:hover {
             background: #FFD600;
+        }
+
+        /* navbar hide/show saat scroll */
+        #navbar {
+            transition: transform 0.4s ease-in-out, background-color 0.3s ease;
+        }
+
+        #navbar.navbar-hidden {
+            transform: translateY(-120%);
+        }
+
+        /* animasi reveal untuk tiap section */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .reveal-section.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TAMBAHAN: style link nav yang sedang aktif */
+        .nav-link.active {
+            color: #FFD600;
+        }
+
+        .nav-link-desktop.active {
+            color: #FFD600;
+            background-color: rgba(255, 214, 0, 0.12);
+            border-radius: 9999px;
         }
     </style>
 </head>
@@ -37,7 +63,7 @@
     <header>
 
     </header>
-    
+        <%- include('partials/navbar') %>
     <main>
         <!-- Hero Section Portfolio -->
 
@@ -232,14 +258,36 @@
 
         // Navbar Scroll Effect
         const navbar = document.getElementById('navbar');
+
+        // state untuk deteksi arah scroll (naik/turun)
+        let lastScrollY = window.scrollY;
+
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY > 50) {
                 navbar.classList.add('bg-[#0A0A0A]/95', 'backdrop-blur-md', 'border-b', 'border-[#333333]');
                 navbar.classList.remove('bg-transparent');
             } else {
                 navbar.classList.add('bg-transparent');
                 navbar.classList.remove('bg-[#0A0A0A]/95', 'backdrop-blur-md', 'border-b', 'border-[#333333]');
             }
+
+            // sembunyikan navbar saat scroll ke bawah, tampilkan saat scroll ke atas
+            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                // scroll ke bawah -> sembunyikan
+                navbar.classList.add('navbar-hidden');
+                // tutup mobile menu kalau lagi terbuka
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            } else {
+                // scroll ke atas -> tampilkan
+                navbar.classList.remove('navbar-hidden');
+            }
+
+            lastScrollY = currentScrollY;
         });
 
         // Mobile Menu Logic
@@ -265,6 +313,55 @@
                 closeIcon.classList.add('hidden');
             });
         });
+
+        // Scroll reveal animation untuk tiap section
+        const revealSections = document.querySelectorAll('.reveal-section');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target); // animasi hanya sekali
+                }
+            });
+        }, {
+            threshold: 0.01
+        });
+
+        revealSections.forEach((section) => revealObserver.observe(section));
+
+        // === TAMBAHAN: Set active nav link berdasarkan halaman yang sedang dibuka ===
+        (function setActiveNavLink() {
+            let currentPath = window.location.pathname;
+
+            // normalisasi: anggap "/index.html" sama dengan "/" (home)
+            if (currentPath === '/index.html' || currentPath === '') {
+                currentPath = '/';
+            }
+
+            // hapus trailing slash kecuali untuk root "/"
+            if (currentPath.length > 1 && currentPath.endsWith('/')) {
+                currentPath = currentPath.slice(0, -1);
+            }
+
+            const allNavLinks = document.querySelectorAll('.nav-link, .nav-link-desktop');
+
+            allNavLinks.forEach((link) => {
+                let linkPath = link.getAttribute('href');
+
+                if (linkPath.length > 1 && linkPath.endsWith('/')) {
+                    linkPath = linkPath.slice(0, -1);
+                }
+
+                if (linkPath === currentPath) {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.classList.remove('active');
+                    link.removeAttribute('aria-current');
+                }
+            });
+        })();
     </script>
 </body>
 

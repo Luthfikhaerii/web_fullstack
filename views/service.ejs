@@ -10,78 +10,97 @@
     <title>Services - Kaulative</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-        
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: #0A0A0A;
             color: #FFFFFF;
         }
 
-        /* Custom Scrollbar for dark theme */
         ::-webkit-scrollbar {
             width: 10px;
         }
-        ::-webkit-scrollbar-track {
-            background: #0A0A0A;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #333333;
-        }
+
         ::-webkit-scrollbar-thumb:hover {
             background: #FFD600;
+        }
+
+        /* navbar hide/show saat scroll */
+        #navbar {
+            transition: transform 0.4s ease-in-out, background-color 0.3s ease;
+        }
+
+        #navbar.navbar-hidden {
+            transform: translateY(-120%);
+        }
+
+        /* animasi reveal untuk tiap section */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .reveal-section.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TAMBAHAN: style link nav yang sedang aktif */
+        .nav-link.active {
+            color: #FFD600;
+        }
+
+        .nav-link-desktop.active {
+            color: #FFD600;
+            background-color: rgba(255, 214, 0, 0.12);
+            border-radius: 9999px;
         }
     </style>
 </head>
 
 <body class="selection:bg-[#FFD600] selection:text-[#0A0A0A]">
     <header>
-        <!-- NAVBAR -->
-        <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent">
-            <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-[80px] h-20 flex items-center justify-between">
-                <!-- Logo -->
-                <a href="index.html" class="flex items-center gap-2">
-                    <div class="w-6 h-6 bg-[#FFFFFF] relative overflow-hidden flex items-end justify-start">
-                        <div class="w-4 h-4 bg-[#0A0A0A] absolute top-0 right-0"></div>
-                    </div>
-                    <span class="text-xl font-bold tracking-tight">kaulative</span>
-                </a>
 
-                <!-- Desktop Links -->
-                <div class="hidden md:flex items-center gap-8 text-[12px] font-medium tracking-wide uppercase text-[#737373]">
-                    <a href="index.html#about" class="hover:text-[#FFFFFF] transition-colors">About</a>
-                    <a href="services.html" class="text-[#FFFFFF] transition-colors">Services</a>
-                    <a href="index.html#portfolio" class="hover:text-[#FFFFFF] transition-colors">Portfolio</a>
-                </div>
-
-                <!-- CTA Button -->
-                <div class="hidden md:block">
-                    <a href="#contact" class="inline-flex items-center justify-center bg-[#FFD600] hover:bg-[#E6C200] text-[#0A0A0A] font-semibold px-6 py-3 text-[12px] uppercase tracking-wide transition-colors">
-                        Contact Us 
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                    </a>
-                </div>
-
-                <!-- Mobile Menu Toggle -->
-                <button id="mobile-menu-btn" class="md:hidden text-[#FFFFFF]">
-                    <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-                    <svg id="close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-                </button>
-            </div>
-
-            <!-- Mobile Menu -->
-            <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-[#0A0A0A] border-b border-[#333333] px-5 py-6 flex-col gap-6">
-                <a href="index.html#about" class="text-lg font-medium text-[#737373] hover:text-[#FFFFFF]">About</a>
-                <a href="services.html" class="text-lg font-medium text-[#FFFFFF]">Services</a>
-                <a href="index.html#portfolio" class="text-lg font-medium text-[#737373] hover:text-[#FFFFFF]">Portfolio</a>
-                <a href="#contact" class="inline-flex items-center justify-center bg-[#FFD600] text-[#0A0A0A] font-semibold px-6 py-4 w-full mt-4">
-                    Contact Us
-                </a>
-            </div>
-        </nav>
     </header>
-    
+    <%- include('partials/navbar') %>
     <main>
         <!-- Hero Section Services (Diadaptasi dari kode pilihan Anda) -->
+  <!-- Hero Section Services (Diadaptasi dari kode pilihan Anda) -->
+        <section class="relative h-screen min-h-[600px] flex flex-col justify-center overflow-hidden bg-[#0A0A0A]">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img 
+                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" 
+                    alt="Services Background" 
+                    class="w-full h-full object-cover grayscale opacity-50"
+                />
+                  <!-- Gradasi hitam pekat di bagian bawah, blend ke section berikutnya -->
+                <div
+                    class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/70 to-transparent">
+                </div>
+                <!-- Subtle dark overlay to make white text readable -->
+                <div class="absolute inset-0 bg-[#0A0A0A]/40"></div>
+                <!-- Dark gradient at the very bottom to blend into the next section -->
+                <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0A0A0A] to-transparent"></div>
+            </div>
+
+            <!-- Hero Content (Centered) -->
+            <div class="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10 lg:px-[80px] w-full flex flex-col items-center justify-center text-center -mt-20">
+                <div class="px-4 py-1 border border-[#FFFFFF]/30 text-[12px] text-[#FFFFFF] tracking-wide uppercase mb-8 backdrop-blur-sm">
+                    Keahlian Kami
+                </div>
+                <p class="text-[16px] md:text-[20px] text-[#FFFFFF] max-w-[700px] font-medium leading-relaxed mb-6 drop-shadow-md">
+                    Pendekatan strategis yang menjembatani visi brand Anda dengan audiens digital. Kami merancang solusi komprehensif dari hulu ke hilir.
+                </p>
+                <a href="#detail-services" class="inline-flex items-center justify-center bg-[#FFD600] hover:bg-[#E6C200] text-[#0A0A0A] font-semibold px-6 py-3 text-[13px] transition-colors mt-4">
+                    Jelajahi Layanan 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                </a>
+            </div>
+
+
+        </section>
 
 
         <!-- Detailed Services List -->
@@ -239,14 +258,36 @@
 
         // Navbar Scroll Effect
         const navbar = document.getElementById('navbar');
+
+        // state untuk deteksi arah scroll (naik/turun)
+        let lastScrollY = window.scrollY;
+
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY > 50) {
                 navbar.classList.add('bg-[#0A0A0A]/95', 'backdrop-blur-md', 'border-b', 'border-[#333333]');
                 navbar.classList.remove('bg-transparent');
             } else {
                 navbar.classList.add('bg-transparent');
                 navbar.classList.remove('bg-[#0A0A0A]/95', 'backdrop-blur-md', 'border-b', 'border-[#333333]');
             }
+
+            // sembunyikan navbar saat scroll ke bawah, tampilkan saat scroll ke atas
+            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                // scroll ke bawah -> sembunyikan
+                navbar.classList.add('navbar-hidden');
+                // tutup mobile menu kalau lagi terbuka
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            } else {
+                // scroll ke atas -> tampilkan
+                navbar.classList.remove('navbar-hidden');
+            }
+
+            lastScrollY = currentScrollY;
         });
 
         // Mobile Menu Logic
@@ -272,6 +313,55 @@
                 closeIcon.classList.add('hidden');
             });
         });
+
+        // Scroll reveal animation untuk tiap section
+        const revealSections = document.querySelectorAll('.reveal-section');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target); // animasi hanya sekali
+                }
+            });
+        }, {
+            threshold: 0.01
+        });
+
+        revealSections.forEach((section) => revealObserver.observe(section));
+
+        // === TAMBAHAN: Set active nav link berdasarkan halaman yang sedang dibuka ===
+        (function setActiveNavLink() {
+            let currentPath = window.location.pathname;
+
+            // normalisasi: anggap "/index.html" sama dengan "/" (home)
+            if (currentPath === '/index.html' || currentPath === '') {
+                currentPath = '/';
+            }
+
+            // hapus trailing slash kecuali untuk root "/"
+            if (currentPath.length > 1 && currentPath.endsWith('/')) {
+                currentPath = currentPath.slice(0, -1);
+            }
+
+            const allNavLinks = document.querySelectorAll('.nav-link, .nav-link-desktop');
+
+            allNavLinks.forEach((link) => {
+                let linkPath = link.getAttribute('href');
+
+                if (linkPath.length > 1 && linkPath.endsWith('/')) {
+                    linkPath = linkPath.slice(0, -1);
+                }
+
+                if (linkPath === currentPath) {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.classList.remove('active');
+                    link.removeAttribute('aria-current');
+                }
+            });
+        })();
     </script>
 </body>
 
